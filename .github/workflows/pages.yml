@@ -23,8 +23,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+
+      - name: Write runtime config
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "::error::Set repository variables SUPABASE_URL and SUPABASE_ANON_KEY under Settings -> Secrets and variables -> Actions -> Variables."
+            exit 1
+          fi
+          printf '%s\n' \
+            "// Generated at deploy time from GitHub repository variables. Do not edit." \
+            "window.EV_CONFIG = {" \
+            "  SUPABASE_URL: '$SUPABASE_URL'," \
+            "  SUPABASE_ANON_KEY: '$SUPABASE_ANON_KEY'," \
+            "};" > js/config.js
+          echo "Wrote js/config.js for ${SUPABASE_URL}"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
+
       - id: deployment
         uses: actions/deploy-pages@v4
