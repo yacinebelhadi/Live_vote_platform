@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'; form-action 'self'">
+  <title>EventVote · Admin</title>
+  <script src="js/i18n.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body>
+  <div class="admin-top hidden" id="topbar">
+    <div class="inner">
+      <img id="topLogo" alt="" class="hidden">
+      <strong id="topName">EventVote</strong>
+      <nav>
+        <a href="#/" data-nav="polls">Polls</a>
+        <a href="#/settings" data-nav="settings">Branding</a>
+      </nav>
+      <span class="spacer"></span>
+      <span class="muted small" id="who"></span>
+      <span id="langSlot"></span>
+      <button class="btn-sm" id="logout">Log out</button>
+    </div>
+  </div>
+  <main class="admin-main" id="view"><div class="big-state"><span class="spinner"></span></div></main>
+  <script src="js/config.js"></script>
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

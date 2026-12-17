@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; base-uri 'self'">
+  <title>Live vote</title>
+  <script src="js/i18n.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/favicon.svg">
+</head>
+<body class="display">
+  <header id="dHead"></header>
+  <section id="dStage" class="center-msg"><span class="spinner"></span></section>
+  <footer>
+    <span id="dFoot"></span>
+    <span class="ctrl row no-print">
+      <button class="btn-sm" id="btnToggle" hidden>Show QR</button>
+      <button class="btn-sm" id="btnReplay" hidden>Replay reveal</button>
+      <button class="btn-sm" id="btnFull">Fullscreen</button>
+      <span id="ctrlLang"></span>
+    </span>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/vendor/supabase.js"></script>
+  <script src="js/vendor/qrcode.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/display.js"></script>
+</body>
+</html>
